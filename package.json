@@ -1,0 +1,58 @@
+{
+  "name": "gamovex-platform",
+  "version": "2.2.0",
+  "private": true,
+  "description": "GAMOVEX marketplace and independent games community",
+  "main": "desktop.js",
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "electron .",
+    "build:win": "electron-builder --win",
+    "cap:sync": "npx cap sync",
+    "build:linux": "electron-builder --linux",
+    "cap:android": "npx cap open android",
+    "cap:add:android": "npx cap add android",
+    "cap:build:android": "npx cap sync android && npx cap open android",
+    "check": "node --check server.js && node --check public/app.js && node --check desktop.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gamovex.app",
+    "productName": "GAMOVEX",
+    "files": [
+      "desktop.js",
+      "server.js",
+      "data/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
